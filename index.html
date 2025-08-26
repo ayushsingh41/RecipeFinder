@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Explorer • Ayush</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- NAV / SEARCH -->
+  <header class="nav">
+    <div class="brand">
+      <div class="dot"></div>
+      <h1>Recipe Explorer</h1>
+      <span class="sub">by Ayush • TheMealDB + Local</span>
+    </div>
+
+    <div class="controls">
+      <div class="searchbar">
+        <input id="searchInput" type="text" placeholder="Search recipes… (e.g. paneer, biryani, dosa)" />
+        <button id="searchBtn" class="btn brand">Search</button>
+        <button id="micBtn" class="btn mic" title="Voice search">🎤</button>
+        <button id="shuffleBtn" class="btn">🎲 Surprise Me</button>
+      </div>
+
+      <div class="toggles">
+        <select id="areaFilter" class="select">
+          <option value="">🌍 All Areas</option>
+          <option value="Indian">🇮🇳 Indian</option>
+          <option value="Italian">🇮🇹 Italian</option>
+          <option value="Chinese">🇨🇳 Chinese</option>
+          <option value="Mexican">🇲🇽 Mexican</option>
+          <option value="American">🇺🇸 American</option>
+        </select>
+
+        <label class="toggle">
+          <input id="localToggle" type="checkbox" />
+          <span class="slider"></span>
+          <span class="t-label" id="toggleLabel">API + Local</span>
+        </label>
+
+        <button id="themeToggle" class="btn">🌙 Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / RECIPE OF THE DAY -->
+  <section id="banner" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2 id="bannerTitle">Recipe of the Day</h2>
+      <p id="bannerDesc"></p>
+      <button id="exploreBtn" class="btn brand">Explore</button>
+    </div>
+  </section>
+
+  <!-- ROWS / NETFLIX STYLE -->
+  <main class="rows">
+    <section class="row">
+      <h3>🔥 Trending</h3>
+      <div id="trendingRow" class="row__scroller"></div>
+    </section>
+
+    <section class="row">
+      <h3>🥗 Vegetarian</h3>
+      <div id="vegRow" class="row__scroller"></div>
+    </section>
+
+    <section class="row">
+      <h3>🍗 Chicken</h3>
+      <div id="chickenRow" class="row__scroller"></div>
+    </section>
+
+    <section class="row">
+      <h3>🍰 Dessert</h3>
+      <div id="dessertRow" class="row__scroller"></div>
+    </section>
+
+    <!-- SEARCH RESULTS -->
+    <section class="row" id="searchRowWrap" style="display:none">
+      <h3>🔎 Results</h3>
+      <div id="searchRow" class="row__scroller"></div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="row" id="favoritesSection">
+      <div class="fav-head">
+        <h3>⭐ My Favorite Recipes</h3>
+        <button id="exportPDF" class="btn brand2">📕 Export Cookbook (PDF)</button>
+      </div>
+      <div id="favoritesRow" class="row__scroller"></div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="backdrop"></div>
+    <div class="sheet">
+      <button id="modalClose" class="close">✕</button>
+      <div class="sheet-media">
+        <img id="mImg" alt="Poster" />
+      </div>
+      <div class="sheet-body">
+        <h3 id="mTitle"></h3>
+        <div id="mMeta" class="meta"></div>
+
+        <h4>Ingredients</h4>
+        <ul id="mIngr" class="list"></ul>
+
+        <h4>Instructions</h4>
+        <p id="mText"></p>
+
+        <div class="modal-actions">
+          <a id="mYoutube" class="yt" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+          <button id="favBtn" class="btn brand2">❤️ Add to Favorites</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
